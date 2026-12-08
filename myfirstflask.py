@@ -8,7 +8,7 @@ app = Flask(__name__)
 def helloworld():
     return "Hello, World! Rungseang"
 
-@app.route("/ai prototype")
+@app.route("/aiprototype")
 def helloKKU():
     return """<h1>AI Prototype</h1> <h2>Department of Statistics, Khon Kaen University</h2>"""
 
