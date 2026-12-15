@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ p.name_th }} ({{ p.name_en }}) | CV</title>
+  <meta name="description" content="{{ p.headline }}">
+  <script>
+    /* ตั้งธีมก่อนวาดหน้า กันหน้าจอวาบ */
+    (function () {
+      try {
+        var t = localStorage.getItem('cv-theme');
+        if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/cv.css') }}">
+</head>
+<body>
+
+<!-- ไอคอน (SVG sprite) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></symbol>
+    <symbol id="i-school" viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-printer" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+  </defs>
+</svg>
+
+{# ---------- แถบนำทางด้านบน (สไตล์ LinkedIn) ---------- #}
+<header class="topbar">
+  <div class="topbar__inner">
+    <a class="logo" href="#top" aria-label="ขึ้นบนสุด">{{ p.initials }}</a>
+    <nav class="topnav" aria-label="เมนูหลัก">
+      <a href="#about"><svg class="ic"><use href="#i-home"/></svg><span>ข้อมูล</span></a>
+      <a href="#experience"><svg class="ic"><use href="#i-briefcase"/></svg><span>ประสบการณ์</span></a>
+      <a href="#projects"><svg class="ic"><use href="#i-code"/></svg><span>โปรเจกต์</span></a>
+      <a href="#education"><svg class="ic"><use href="#i-school"/></svg><span>การศึกษา</span></a>
+      <a href="#skills"><svg class="ic"><use href="#i-chart"/></svg><span>ทักษะ</span></a>
+      <a href="#honors"><svg class="ic"><use href="#i-award"/></svg><span>รางวัล</span></a>
+    </nav>
+    <div class="topbar__actions">
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="สลับโหมดมืด/สว่าง" title="สลับโหมดมืด/สว่าง">
+        <svg class="ic ic--moon"><use href="#i-moon"/></svg>
+        <svg class="ic ic--sun"><use href="#i-sun"/></svg>
+      </button>
+      <button class="icon-btn" id="printBtn" type="button" aria-label="พิมพ์ / บันทึกเป็น PDF" title="พิมพ์ / บันทึกเป็น PDF">
+        <svg class="ic"><use href="#i-printer"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="page" id="top">
+  <div class="col-main">
+
+    {# ---------- ส่วนหัวโปรไฟล์ ---------- #}
+    <section class="card profile reveal" aria-label="โปรไฟล์">
+      <div class="profile__banner" role="img" aria-label="ภาพปกโปรไฟล์"></div>
+      <div class="profile__body">
+        <div class="avatar avatar--open" aria-hidden="true">
+          {% if has_photo %}
+            <img src="{{ url_for('static', filename='img/profile.jpg') }}" alt="">
+          {% else %}
+            <span>{{ p.initials }}</span>
+          {% endif %}
+          <em class="avatar__badge">#OPENTOWORK</em>
+        </div>
+
+        <div class="profile__grid">
+          <div class="profile__main">
+            <h1>{{ p.name_th }} <small>({{ p.name_en }}) · “{{ p.nickname }}”</small></h1>
+            <p class="profile__headline">{{ p.headline }}</p>
+            <p class="profile__meta">
+              <svg class="ic ic--sm"><use href="#i-pin"/></svg>{{ p.location }}
+              · <a href="#contact" class="link">ข้อมูลติดต่อ</a>
+            </p>
+          </div>
+          <ul class="profile__highlights">
+            {% for h in p.highlights %}
+            <li><span class="mini-logo"><svg class="ic ic--sm"><use href="#i-{{ h.icon }}"/></svg></span>{{ h.text }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+
+        <div class="profile__cta">
+          <a class="btn btn--primary" href="mailto:{{ p.email }}?subject=ติดต่อเรื่องงาน"><svg class="ic ic--sm"><use href="#i-mail"/></svg>ติดต่อ</a>
+          <button class="btn btn--outline" id="copyEmail" type="button" data-email="{{ p.email }}"><svg class="ic ic--sm"><use href="#i-copy"/></svg>คัดลอกอีเมล</button>
+          <button class="btn btn--ghost" id="printBtn2" type="button"><svg class="ic ic--sm"><use href="#i-printer"/></svg>บันทึกเป็น PDF</button>
+        </div>
+
+        <div class="otw">
+          <strong>เปิดรับโอกาสงาน</strong>
+          <p>ตำแหน่งที่สนใจ: {{ p.open_to_work.roles | join(' · ') }}</p>
+          <p class="muted">พร้อมเริ่มงาน {{ p.open_to_work.start }}</p>
+        </div>
+      </div>
+    </section>
+
+    {# ---------- ข้อมูล / About ---------- #}
+    <section class="card reveal" id="about" aria-labelledby="h-about">
+      <h2 id="h-about">ข้อมูล</h2>
+      <div class="about" id="aboutText">
+        {% for para in p.about %}<p>{{ para }}</p>{% endfor %}
+      </div>
+      <button class="link-btn" id="aboutToggle" type="button" hidden aria-expanded="false">…ดูเพิ่มเติม</button>
+    </section>
+
+    {# ---------- macro แสดงรายการแบบ LinkedIn ---------- #}
+    {% macro entry(item) %}
+    <article class="entry">
+      <div class="entry__logo"><svg class="ic"><use href="#i-{{ item.icon }}"/></svg></div>
+      <div class="entry__body">
+        <h3>{{ item.title }}</h3>
+        {% if item.org %}<p class="entry__org">{{ item.org }}{% if item.type %} · {{ item.type }}{% endif %}</p>{% endif %}
+        {% if item.period %}<p class="muted entry__period">{{ item.period }}</p>{% endif %}
+        {% if item.bullets %}
+        <ul class="entry__bullets">
+          {% for b in item.bullets %}<li>{{ b }}</li>{% endfor %}
+        </ul>
+        {% endif %}
+        {% if item.tags %}
+        <div class="tags">{% for t in item.tags %}<span class="tag">{{ t }}</span>{% endfor %}</div>
+        {% endif %}
+      </div>
+    </article>
+    {% endmacro %}
+
+    <section class="card reveal" id="experience" aria-labelledby="h-exp">
+      <h2 id="h-exp">ประสบการณ์ทำงาน</h2>
+      {% for item in experience %}{{ entry(item) }}{% endfor %}
+    </section>
+
+    <section class="card reveal" id="projects" aria-labelledby="h-proj">
+      <h2 id="h-proj">โปรเจกต์</h2>
+      {% for item in projects %}{{ entry(item) }}{% endfor %}
+    </section>
+
+    <section class="card reveal" id="education" aria-labelledby="h-edu">
+      <h2 id="h-edu">การศึกษา</h2>
+      {% for item in education %}{{ entry(item) }}{% endfor %}
+    </section>
+
+    {# ---------- ทักษะ ---------- #}
+    <section class="card reveal" id="skills" aria-labelledby="h-skill">
+      <h2 id="h-skill">ทักษะ</h2>
+      <div class="chips" role="tablist" aria-label="กรองทักษะตามหมวด">
+        <button class="chip is-active" type="button" data-filter="all" role="tab" aria-selected="true">ทั้งหมด</button>
+        {% for g in skills %}
+        <button class="chip" type="button" data-filter="{{ loop.index }}" role="tab" aria-selected="false">{{ g.group }}</button>
+        {% endfor %}
+      </div>
+      <ul class="skills">
+        {% for g in skills %}{% set gi = loop.index %}
+          {% for s in g['items'] %}
+          <li class="skill" data-group="{{ gi }}"><span>{{ s }}</span><small>{{ g.group }}</small></li>
+          {% endfor %}
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section class="card reveal" id="honors" aria-labelledby="h-honor">
+      <h2 id="h-honor">เกียรติบัตรและรางวัล</h2>
+      {% for item in honors %}{{ entry(item) }}{% endfor %}
+    </section>
+
+    <section class="card reveal" id="activities" aria-labelledby="h-act">
+      <h2 id="h-act">กิจกรรม</h2>
+      {% for item in activities %}{{ entry(item) }}{% endfor %}
+    </section>
+  </div>
+
+  {# ---------- แถบด้านข้าง ---------- #}
+  <aside class="col-side">
+    <section class="card reveal" id="contact" aria-labelledby="h-contact">
+      <h2 id="h-contact" class="h-sm">ข้อมูลติดต่อ</h2>
+      <ul class="contact">
+        <li>
+          <svg class="ic"><use href="#i-mail"/></svg>
+          <div>
+            <span class="muted">อีเมล</span>
+            <a class="link" href="mailto:{{ p.email }}">{{ p.email }}</a>
+          </div>
+        </li>
+        <li>
+          <svg class="ic"><use href="#i-pin"/></svg>
+          <div>
+            <span class="muted">สถานที่</span>
+            <span>{{ p.location }}</span>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="card reveal" aria-labelledby="h-more">
+      <h2 id="h-more" class="h-sm">หน้าอื่นในแอปนี้</h2>
+      <ul class="side-links">
+        <li><a class="link" href="{{ url_for('helloworld') }}">/ — Hello, World</a></li>
+        <li><a class="link" href="{{ url_for('helloKKU') }}">/aiprototype — AI Prototype</a></li>
+      </ul>
+    </section>
+  </aside>
+</main>
+
+<footer class="footer">
+  <p>© {{ p.name_en }} · จัดทำด้วย Flask · HTML · CSS · JavaScript · วิชา AI Prototyping</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="{{ url_for('static', filename='js/cv.js') }}"></script>
+</body>
+</html>
