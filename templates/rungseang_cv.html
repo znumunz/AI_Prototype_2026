@@ -15,9 +15,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/fonts.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/cv.css') }}">
 </head>
 <body>
@@ -52,9 +50,8 @@
     <a class="logo" href="#top" aria-label="ขึ้นบนสุด">{{ p.initials }}</a>
     <nav class="topnav" aria-label="เมนูหลัก">
       <a href="#about"><svg class="ic"><use href="#i-home"/></svg><span>ข้อมูล</span></a>
-      <a href="#experience"><svg class="ic"><use href="#i-briefcase"/></svg><span>ประสบการณ์</span></a>
-      <a href="#projects"><svg class="ic"><use href="#i-code"/></svg><span>โปรเจกต์</span></a>
       <a href="#education"><svg class="ic"><use href="#i-school"/></svg><span>การศึกษา</span></a>
+      <a href="#projects"><svg class="ic"><use href="#i-code"/></svg><span>ผลงาน</span></a>
       <a href="#skills"><svg class="ic"><use href="#i-chart"/></svg><span>ทักษะ</span></a>
       <a href="#honors"><svg class="ic"><use href="#i-award"/></svg><span>รางวัล</span></a>
     </nav>
@@ -77,13 +74,12 @@
     <section class="card profile reveal" aria-label="โปรไฟล์">
       <div class="profile__banner" role="img" aria-label="ภาพปกโปรไฟล์"></div>
       <div class="profile__body">
-        <div class="avatar avatar--open" aria-hidden="true">
+        <div class="avatar" aria-hidden="true">
           {% if has_photo %}
             <img src="{{ url_for('static', filename='img/profile.jpg') }}" alt="">
           {% else %}
             <span>{{ p.initials }}</span>
           {% endif %}
-          <em class="avatar__badge">#OPENTOWORK</em>
         </div>
 
         <div class="profile__grid">
@@ -103,16 +99,11 @@
         </div>
 
         <div class="profile__cta">
-          <a class="btn btn--primary" href="mailto:{{ p.email }}?subject=ติดต่อเรื่องงาน"><svg class="ic ic--sm"><use href="#i-mail"/></svg>ติดต่อ</a>
+          <a class="btn btn--primary" href="mailto:{{ p.email }}?subject=ติดต่อ"><svg class="ic ic--sm"><use href="#i-mail"/></svg>ติดต่อ</a>
           <button class="btn btn--outline" id="copyEmail" type="button" data-email="{{ p.email }}"><svg class="ic ic--sm"><use href="#i-copy"/></svg>คัดลอกอีเมล</button>
           <button class="btn btn--ghost" id="printBtn2" type="button"><svg class="ic ic--sm"><use href="#i-printer"/></svg>บันทึกเป็น PDF</button>
         </div>
 
-        <div class="otw">
-          <strong>เปิดรับโอกาสงาน</strong>
-          <p>ตำแหน่งที่สนใจ: {{ p.open_to_work.roles | join(' · ') }}</p>
-          <p class="muted">พร้อมเริ่มงาน {{ p.open_to_work.start }}</p>
-        </div>
       </div>
     </section>
 
@@ -122,6 +113,10 @@
       <div class="about" id="aboutText">
         {% for para in p.about %}<p>{{ para }}</p>{% endfor %}
       </div>
+      {% if p.interests %}
+      <h3 class="sub">ความสนใจ</h3>
+      <div class="tags">{% for t in p.interests %}<span class="tag">{{ t }}</span>{% endfor %}</div>
+      {% endif %}
       <button class="link-btn" id="aboutToggle" type="button" hidden aria-expanded="false">…ดูเพิ่มเติม</button>
     </section>
 
@@ -145,19 +140,14 @@
     </article>
     {% endmacro %}
 
-    <section class="card reveal" id="experience" aria-labelledby="h-exp">
-      <h2 id="h-exp">ประสบการณ์ทำงาน</h2>
-      {% for item in experience %}{{ entry(item) }}{% endfor %}
-    </section>
-
-    <section class="card reveal" id="projects" aria-labelledby="h-proj">
-      <h2 id="h-proj">โปรเจกต์</h2>
-      {% for item in projects %}{{ entry(item) }}{% endfor %}
-    </section>
-
     <section class="card reveal" id="education" aria-labelledby="h-edu">
       <h2 id="h-edu">การศึกษา</h2>
       {% for item in education %}{{ entry(item) }}{% endfor %}
+    </section>
+
+    <section class="card reveal" id="projects" aria-labelledby="h-proj">
+      <h2 id="h-proj">โครงงานและผลงานการเรียน</h2>
+      {% for item in projects %}{{ entry(item) }}{% endfor %}
     </section>
 
     {# ---------- ทักษะ ---------- #}

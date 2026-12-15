@@ -3,7 +3,7 @@ import json
 import sys
 import os
 
-from cv_data import PROFILE, EXPERIENCE, PROJECTS, EDUCATION, HONORS, ACTIVITIES, SKILLS
+from cv_data import PROFILE, EDUCATION, PROJECTS, HONORS, ACTIVITIES, SKILLS
 
 app = Flask(__name__)
 
@@ -23,9 +23,8 @@ def rungseang_cv():
     return render_template(
         "rungseang_cv.html",
         p=PROFILE,
-        experience=EXPERIENCE,
-        projects=PROJECTS,
         education=EDUCATION,
+        projects=PROJECTS,
         honors=HONORS,
         activities=ACTIVITIES,
         skills=SKILLS,

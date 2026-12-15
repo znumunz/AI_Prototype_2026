@@ -13,7 +13,8 @@
   --green: #057642;
   --navy: #0b1f4b;
   --shadow: 0 0 0 1px rgba(0, 0, 0, .04), 0 2px 6px rgba(0, 0, 0, .06);
-  --font: "Noto Sans Thai", "Sarabun", "Leelawadee UI", "Segoe UI", system-ui, -apple-system, Tahoma, sans-serif;
+  --font: "Anuphan", "Noto Sans Thai", "Leelawadee UI", "Segoe UI", system-ui, -apple-system, Tahoma, sans-serif;
+  --font-head: "Prompt", "Anuphan", "Noto Sans Thai", "Leelawadee UI", "Segoe UI", system-ui, sans-serif;
 }
 
 [data-theme="dark"] {
@@ -90,8 +91,6 @@ a { color: inherit; text-decoration: none; }
 
 .avatar { position: relative; width: 152px; height: 152px; margin-top: -88px; border-radius: 50%; border: 4px solid var(--card); background: linear-gradient(135deg, #1747a6, #0b1f4b); color: #fff; display: grid; place-items: center; font-size: 48px; font-weight: 700; letter-spacing: 1px; }
 .avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
-.avatar--open { box-shadow: 0 0 0 4px var(--green); }
-.avatar__badge { position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%); background: var(--green); color: #fff; font-style: normal; font-size: 10px; font-weight: 700; letter-spacing: .5px; padding: 1px 10px; border-radius: 10px; border: 2px solid var(--card); white-space: nowrap; }
 
 .profile__grid { display: flex; justify-content: space-between; gap: 24px; margin-top: 16px; }
 .profile h1 { font-size: 26px; line-height: 1.3; font-weight: 700; }
@@ -111,12 +110,10 @@ a { color: inherit; text-decoration: none; }
 .btn--ghost { background: transparent; color: var(--muted); border-color: var(--muted); }
 .btn--ghost:hover { background: var(--brand-soft); }
 
-.otw { margin-top: 16px; padding: 10px 14px; border-radius: 8px; background: var(--brand-soft); border-left: 4px solid var(--green); font-size: 14px; }
-.otw p { line-height: 1.5; }
 
 /* ----- เนื้อหา ----- */
 .about p + p { margin-top: 10px; }
-.about.is-clamped { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+.about.is-clamped { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 8; overflow: hidden; }
 .link-btn { margin-top: 8px; background: none; border: 0; padding: 0; color: var(--muted); font: 600 14px var(--font); cursor: pointer; }
 .link-btn:hover { color: var(--brand); text-decoration: underline; }
 
@@ -134,6 +131,10 @@ a { color: inherit; text-decoration: none; }
 .entry__bullets li::marker { color: var(--muted); }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .tag { font-size: 12.5px; font-weight: 600; padding: 2px 10px; border-radius: 999px; background: var(--brand-soft); color: var(--brand); }
+
+/* ----- หัวข้อย่อยในการ์ด ----- */
+.sub { margin: 18px 0 8px; font-size: 15px; font-weight: 600; }
+.sub + .tags { margin-top: 0; }
 
 /* ----- ทักษะ ----- */
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
@@ -196,8 +197,12 @@ a { color: inherit; text-decoration: none; }
   .col-side { position: static; margin-top: 8px; }
   .card { box-shadow: none; border: 1px solid var(--line); break-inside: avoid; margin-bottom: 8px; }
   .profile__banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; height: 110px; }
-  .avatar, .avatar__badge, .tag, .mini-logo, .entry__logo { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .avatar, .tag, .mini-logo, .entry__logo { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .about.is-clamped { display: block; -webkit-line-clamp: unset; overflow: visible; }
   .js .reveal { opacity: 1 !important; transform: none !important; }
   .skill[hidden] { display: flex !important; }
 }
+
+/* ----- ฟอนต์หัวข้อ/ปุ่ม (Prompt) ----- */
+h1, h2, h3, .logo, .avatar, .btn, .chip, .tag, .skill span, .profile__highlights, .topnav a { font-family: var(--font-head); }
+h1 { letter-spacing: -.2px; }
