@@ -1,6 +1,9 @@
 from flask import Flask,  flash, redirect, request, render_template, make_response, url_for
 import json
-import sys 
+import sys
+import os
+
+from cv_data import PROFILE, EXPERIENCE, PROJECTS, EDUCATION, HONORS, ACTIVITIES, SKILLS
 
 app = Flask(__name__)
 
@@ -12,5 +15,22 @@ def helloworld():
 def helloKKU():
     return """<h1>AI Prototype</h1> <h2>Department of Statistics, Khon Kaen University</h2>"""
 
-if __name__ == "__main__":   # run code 
+@app.route("/RungseangCV")
+@app.route("/rungseangcv")   # ใส่ตัวพิมพ์เล็กไว้ด้วย กันพิมพ์ URL ผิดตัวพิมพ์ใหญ่/เล็ก
+def rungseang_cv():
+    # ถ้าวางรูปไว้ที่ static/img/profile.jpg จะแสดงรูปจริงแทนตัวอักษรย่อ
+    has_photo = os.path.exists(os.path.join(app.static_folder, "img", "profile.jpg"))
+    return render_template(
+        "rungseang_cv.html",
+        p=PROFILE,
+        experience=EXPERIENCE,
+        projects=PROJECTS,
+        education=EDUCATION,
+        honors=HONORS,
+        activities=ACTIVITIES,
+        skills=SKILLS,
+        has_photo=has_photo,
+    )
+
+if __name__ == "__main__":   # run code
     app.run(host='0.0.0.0',debug=True,port=5002)#host='localhost' = run on internet ,port=5001
