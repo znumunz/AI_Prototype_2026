@@ -1,4 +1,4 @@
-from flask import Flask,  flash, redirect, request, render_template, make_response, url_for
+from flask import Flask,  flash, jsonify, redirect, request, render_template, make_response, url_for
 import json
 import sys
 import os
@@ -14,6 +14,17 @@ def helloworld():
 @app.route("/aiprototype")
 def helloKKU():
     return """<h1>AI Prototype</h1> <h2>Department of Statistics, Khon Kaen University</h2>"""
+
+@app.route('/receive_get', methods=['GET'])
+def web_service_API_GET():
+    msg = request.args.get('msg')
+    name = request.args.get('name')
+    print(f'the input message from GET is {msg} from {name}.')
+    return f'{msg} from {name} received !'
+
+@app.route("/api/RungseangCV")
+def RungseangCV_api():
+    return jsonify(CV)
 
 @app.route("/RungseangCV")
 @app.route("/rungseangcv")   # ใส่ตัวพิมพ์เล็กไว้ด้วย กันพิมพ์ URL ผิดตัวพิมพ์ใหญ่/เล็ก
